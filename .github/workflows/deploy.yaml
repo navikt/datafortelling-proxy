@@ -36,6 +36,7 @@ jobs:
       id: docker-build-push
       with:
         team: nada
+        tag: $IMAGE_TAG 
 
     - name: Push image to GHCR
       run: |
