@@ -32,17 +32,17 @@ jobs:
       run: echo "IMAGE_TAG=$(date +%Y%m%d%H%M%S)" >> $GITHUB_ENV
 
     - name: Push docker image to GAR
-      uses: nais/docker-build-push@v0
+      uses: nais/docker-build-push@v1
       id: docker-build-push
       with:
         team: nada
-        tag: $IMAGE_TAG 
+        tag: ${{ env.IMAGE_TAG }}
 
     - name: Push image to GHCR
       run: |
         set -euo pipefail
-        docker tag "${{ steps.docker-build-push.outputs.image }}" "ghcr.io/${{ github.repository }}:$IMAGE_TAG"
-        docker push "ghcr.io/${{ github.repository }}:$IMAGE_TAG"
+        docker tag "${{ steps.docker-build-push.outputs.image }}" "ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}"
+        docker push "ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}"
 
     - uses: nais/deploy/actions/deploy@v2
       env:
