@@ -37,12 +37,14 @@ jobs:
       with:
         team: nada
         tag: ${{ env.IMAGE_TAG }}
+        outputs: type=docker
 
     - name: Push image to GHCR
+      env:
+        IMAGE: ${{ steps.docker-build-push.outputs.image }}
       run: |
         set -euo pipefail
-        docker pull "${{ env.GAR_IMAGE }}:${{ env.IMAGE_TAG }}"
-        docker tag "${{ env.GAR_IMAGE }}:${{ env.IMAGE_TAG }}" "ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}"
+        docker tag "${IMAGE%@*}" "ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}"
         docker push "ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}"
 
     - uses: nais/deploy/actions/deploy@v2
